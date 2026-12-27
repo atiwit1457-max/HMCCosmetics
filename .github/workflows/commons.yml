@@ -1,0 +1,19 @@
+name: commons
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: HibiscusMC/HibiscusCommons
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: bash gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HibiscusCommons
+          path: '**/build/libs/*.jar'
